@@ -15,6 +15,14 @@ def main_menu():
     print("[4] Delete Task")
     print("[0] Exit Program")
 
+def menu_edit_task():
+    print("[1] Edit Nama")
+    print("[2] Edit Deadline")
+    print("[3] Edit Lama Kerja")
+    print("[4] Edit Status")
+    print("[5] Back")
+    print("[0] Exit Edit Menu")
+    
 def clear_terminal():
     time.sleep(0.25)
     os.system('cls' if os.name == 'nt' else 'clear')
@@ -64,29 +72,57 @@ def load_tasks() -> list[dict]:
     return tasks
 
 def view_tasks() -> None:
+    clear_terminal()
+
     all_tasks = load_tasks()
 
     for idx, task in enumerate(all_tasks, start=1):
         print(f"{idx}. {task['nama']} | {task['deadline']} | {task['lama_kerja']} | {task['status']}")
-
-    pause()
 # -----
 
 # MODULE Edit Task
-def edit_status():
+def edit_status(task_idx: int) -> bool:
     pass
 
-def edit_weight():
+def edit_lama_kerja(task_idx: int) -> bool:
     pass
 
-def edit_deadline():
+def edit_deadline(task_idx: int) -> bool:
     pass
 
-def edit_name():
+def edit_name(task_idx: int) -> bool:
     pass
 
-def edit_task():
-    pass
+def input_edit_task():
+    loop = True
+    task_idx = 0
+
+    while(loop):
+        view_tasks()
+
+        if task_idx == 0:
+            task_idx = int(input("Masukkan index tugas [0 untuk EXIT]: "))
+            if task_idx == 0:
+                loop = False
+                continue
+
+        view_tasks()
+        print(f"Index Tugas Target: [{task_idx}]")
+        menu_edit_task()
+        user_choice = int(input("Masukkan pilihan fitur: "))
+
+        if user_choice == 1:
+            edit_name(task_idx)
+        elif user_choice == 2:
+            edit_deadline(task_idx)
+        elif user_choice == 3:
+            edit_lama_kerja(task_idx)
+        elif user_choice == 4:
+            edit_status(task_idx)
+        elif user_choice == 5:
+            task_idx = 0
+        elif user_choice == 0:
+            loop = False
 # ------ 
 
 # MAIN PROGRAM
@@ -102,9 +138,10 @@ def main_loop():
         if user_choice == 1:
             input_add_task()
         elif user_choice == 2:
-            pass
+            input_edit_task()
         elif user_choice == 3:
             view_tasks()
+            pause()
         elif user_choice == 4:
             pass
         elif user_choice == 0:
