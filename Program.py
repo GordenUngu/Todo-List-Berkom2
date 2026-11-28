@@ -34,6 +34,16 @@ def print_line(n):
     print("-"*n)
 # -----
 
+# MODULE File Handler
+def load_tasks() -> list[dict]:
+    tasks = []
+    with open(TASK_FILE,"r", encoding="utf-8") as file:
+        for line in file:
+            clean_line = line.strip()
+            if clean_line:
+                tasks.append(json.loads(clean_line))
+    return tasks
+
 # MODULE Add Task
 def add_task(nama: str, deadline: str, lama_kerja: str, status: str = "active") -> None:
     task = {
@@ -62,15 +72,6 @@ def delete_task():
 # -----
 
 # MODULE View Tasks
-def load_tasks() -> list[dict]:
-    tasks = []
-    with open(TASK_FILE,"r", encoding="utf-8") as file:
-        for line in file:
-            clean_line = line.strip()
-            if clean_line:
-                tasks.append(json.loads(clean_line))
-    return tasks
-
 def view_tasks() -> None:
     clear_terminal()
 
@@ -81,16 +82,16 @@ def view_tasks() -> None:
 # -----
 
 # MODULE Edit Task
-def edit_status(task_idx: int) -> bool:
+def edit_status(task_idx: int) -> None:
     pass
 
-def edit_lama_kerja(task_idx: int) -> bool:
+def edit_lama_kerja(task_idx: int) -> None:
     pass
 
-def edit_deadline(task_idx: int) -> bool:
+def edit_deadline(task_idx: int) -> None:
     pass
 
-def edit_name(task_idx: int) -> bool:
+def edit_name(task_idx: int) -> None:
     pass
 
 def input_edit_task():
