@@ -4,7 +4,11 @@ import datetime
 
 # MODULE Utility
 def main_menu():
-    pass
+    print("[1] Add Task")
+    print("[2] Edit Task")
+    print("[3] View Tasks")
+    print("[4] Delete Task")
+    print("[0] Exit Program")
 
 def clear_terminal():
     pass
@@ -26,8 +30,8 @@ def delete_task():
     pass
 # -----
 
-# MODULE See Tasks
-def output_tasks():
+# MODULE View Tasks
+def view_tasks():
     pass
 # -----
 
@@ -50,7 +54,26 @@ def edit_task():
 
 # MAIN PROGRAM
 def main_loop():
-    pass
+    loop = True
+
+    while(loop):
+        main_menu()
+
+        user_choice = int(input("Masukkan opsi pilihan fitur: "))
+
+        if user_choice == 1:
+            pass
+        elif user_choice == 2:
+            pass
+        elif user_choice == 3:
+            pass
+        elif user_choice == 4:
+            pass
+        elif user_choice == 0:
+            loop = False
+
+
+
 
 if __name__ == "__main__":
     main_loop()
