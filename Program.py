@@ -22,8 +22,8 @@ def clear_terminal():
 def pause():
     pass
 
-def print_line():
-    pass
+def print_line(n):
+    print("-"*n)
 # -----
 
 # MODULE Add Task
