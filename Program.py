@@ -20,7 +20,7 @@ def clear_terminal():
     os.system('cls' if os.name == 'nt' else 'clear')
 
 def pause():
-    pass
+    input("[ENTER] untuk lanjut.")
 
 def print_line(n):
     print("-"*n)
@@ -38,7 +38,7 @@ def add_task(nama: str, deadline: str, lama_kerja: str, status: str = "active") 
     with open(TASK_FILE, "a", encoding="utf-8") as file:
         file.write(json.dumps(task, ensure_ascii=False) + "\n")
 
-def input_add_task():
+def input_add_task() -> None:
     clear_terminal()
 
     nama = input("Masukkan nama tugas: ")
@@ -54,8 +54,22 @@ def delete_task():
 # -----
 
 # MODULE View Tasks
-def view_tasks():
-    pass
+def load_tasks() -> list[dict]:
+    tasks = []
+    with open(TASK_FILE,"r", encoding="utf-8") as file:
+        for line in file:
+            clean_line = line.strip()
+            if clean_line:
+                tasks.append(json.loads(clean_line))
+    return tasks
+
+def view_tasks() -> None:
+    all_tasks = load_tasks()
+
+    for idx, task in enumerate(all_tasks, start=1):
+        print(f"{idx}. {task['nama']} | {task['deadline']} | {task['lama_kerja']} | {task['status']}")
+
+    pause()
 # -----
 
 # MODULE Edit Task
@@ -90,7 +104,7 @@ def main_loop():
         elif user_choice == 2:
             pass
         elif user_choice == 3:
-            pass
+            view_tasks()
         elif user_choice == 4:
             pass
         elif user_choice == 0:
