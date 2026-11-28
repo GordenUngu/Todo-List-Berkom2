@@ -44,6 +44,12 @@ def load_tasks() -> list[dict]:
                 tasks.append(json.loads(clean_line))
     return tasks
 
+def save_tasks(tasks: list[dict]) -> list[dict]:
+    with open(TASK_FILE, "w", encoding="utf-8") as file:
+        for task in tasks:
+            file.write(json.dumps(task, ensure_ascii=False) + "\n")
+# -----
+
 # MODULE Add Task
 def add_task(nama: str, deadline: str, lama_kerja: str, status: str = "active") -> None:
     task = {
@@ -85,14 +91,23 @@ def view_tasks() -> None:
 def edit_status(task_idx: int) -> None:
     pass
 
-def edit_lama_kerja(task_idx: int) -> None:
-    pass
+def edit_lama_kerja(task_idx: int, tasks: list[dict]) -> None:
+    new_lama_kerja = input("Masukkan lama kerja tugas baru: ")
 
-def edit_deadline(task_idx: int) -> None:
-    pass
+    tasks[task_idx]["lama_kerja"] = new_lama_kerja
+    save_tasks(tasks)
 
-def edit_name(task_idx: int) -> None:
-    pass
+def edit_deadline(task_idx: int, tasks: list[dict]) -> None:
+    new_deadline = input("Masukkan deadline tugas baru: ")
+
+    tasks[task_idx]["deadline"] = new_deadline
+    save_tasks(tasks)
+
+def edit_name(task_idx: int, tasks: list[dict]) -> None:
+    new_name = input("Masukkan nama tugas baru: ")
+
+    tasks[task_idx]["nama"] = new_name
+    save_tasks(tasks)
 
 def input_edit_task():
     loop = True
@@ -112,14 +127,22 @@ def input_edit_task():
         menu_edit_task()
         user_choice = int(input("Masukkan pilihan fitur: "))
 
+        tasks = load_tasks()
+
         if user_choice == 1:
-            edit_name(task_idx)
+            edit_name(task_idx - 1, tasks)
+            print("Edit nama SUKSES!")
+            pause()
         elif user_choice == 2:
-            edit_deadline(task_idx)
+            edit_deadline(task_idx - 1, tasks)
+            print("Edit deadline SUKSES!")
+            pause()
         elif user_choice == 3:
-            edit_lama_kerja(task_idx)
+            edit_lama_kerja(task_idx - 1, tasks)
+            print("Edit lama kerja SUKSES!")
+            pause()
         elif user_choice == 4:
-            edit_status(task_idx)
+            edit_status(task_idx - 1)
         elif user_choice == 5:
             task_idx = 0
         elif user_choice == 0:
