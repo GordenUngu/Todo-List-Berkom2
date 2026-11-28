@@ -1,6 +1,11 @@
 import os
 import time
 import datetime
+import json
+
+# CONSTANTS
+TASK_FILE = "data.txt"
+# -----
 
 # MODULE Utility
 def main_menu():
@@ -22,8 +27,25 @@ def print_line():
 # -----
 
 # MODULE Add Task
-def add_task():
-    pass
+def add_task(nama: str, deadline: str, lama_kerja: str, status: str = "active") -> None:
+    task = {
+        "nama": nama,
+        "deadline": deadline,
+        "lama_kerja": lama_kerja,
+        "status": status,
+    }
+
+    with open(TASK_FILE, "a", encoding="utf-8") as file:
+        file.write(json.dumps(task, ensure_ascii=False) + "\n")
+
+def input_add_task():
+    clear_terminal()
+
+    nama = input("Masukkan nama tugas: ")
+    deadline = input("Masukkan deadline tugas [YYYY-MM-DD]: ")
+    lama_kerja = input("Masukkan lama kerja tugas [Hari]: ")
+
+    add_task(nama, deadline, lama_kerja)
 # -----
 
 # MODULE Delete Task
@@ -64,7 +86,7 @@ def main_loop():
         user_choice = int(input("Masukkan opsi pilihan fitur: "))
 
         if user_choice == 1:
-            pass
+            input_add_task()
         elif user_choice == 2:
             pass
         elif user_choice == 3:
@@ -73,9 +95,6 @@ def main_loop():
             pass
         elif user_choice == 0:
             loop = False
-
-
-
 
 if __name__ == "__main__":
     main_loop()
