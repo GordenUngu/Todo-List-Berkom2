@@ -11,7 +11,8 @@ def main_menu():
     print("[0] Exit Program")
 
 def clear_terminal():
-    pass
+    time.sleep(0.25)
+    os.system('cls' if os.name == 'nt' else 'clear')
 
 def pause():
     pass
@@ -57,6 +58,7 @@ def main_loop():
     loop = True
 
     while(loop):
+        clear_terminal()
         main_menu()
 
         user_choice = int(input("Masukkan opsi pilihan fitur: "))
