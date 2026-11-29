@@ -294,7 +294,10 @@ def save_tasks(tasks: list[dict]) -> list[dict]:
 # -----
 
 # MODULE Add Task
-def add_task(nama: str, deadline: str, lama_kerja: str, status: str = "ACTIVE") -> None:
+def add_task(nama: str, deadline: str, lama_kerja: str, status: str = "ACTIVE") -> bool:
+    if not tanggal_valid(deadline) or not lama_kerja_valid(lama_kerja):
+        return False
+
     task = {
         "nama": nama,
         "deadline": deadline,
@@ -304,15 +307,29 @@ def add_task(nama: str, deadline: str, lama_kerja: str, status: str = "ACTIVE") 
 
     with open(TASK_FILE, "a", encoding="utf-8") as file:
         file.write(json.dumps(task, ensure_ascii=False) + "\n")
+    return True
 
 def input_add_task() -> None:
     clear_terminal()
+    print_judul("TAMBAH TUGAS")
 
-    nama = input("Masukkan nama tugas: ")
-    deadline = input("Masukkan deadline tugas [YYYY-MM-DD]: ")
-    lama_kerja = input("Masukkan lama kerja tugas [Hari]: ")
+    nama = ask("Masukkan nama tugas: ")
+
+    deadline = ask("Masukkan deadline tugas [YYYY-MM-DD]: ").strip()
+    if not tanggal_valid(deadline):
+        print_error("Deadline tidak valid! Tugas TIDAK ditambahkan.")
+        pause()
+        return
+
+    lama_kerja = ask("Masukkan lama kerja tugas [Hari]: ").strip()
+    if not lama_kerja_valid(lama_kerja):
+        print_error("Lama kerja tidak valid! Tugas TIDAK ditambahkan.")
+        pause()
+        return
 
     add_task(nama, deadline, lama_kerja)
+    print_sukses(f"Tugas {nama} berhasil DITAMBAHKAN!")
+    time.sleep(0.8)
 # -----
 
 # MODULE Delete Task
