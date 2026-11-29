@@ -404,9 +404,9 @@ def view_tasks(cat: int) -> None:
 def edit_status(task_idx: int, tasks: list[dict]) -> None:
     menu_edit_status()
 
-    user_choice = int(input("Masukkan pilihan status baru: "))
+    user_choice = int(ask("Masukkan pilihan status baru: "))
 
-    new_status = ""
+    new_status = tasks[task_idx]["status"]
 
     if user_choice == 1:
         new_status = "ACTIVE"
@@ -418,20 +418,26 @@ def edit_status(task_idx: int, tasks: list[dict]) -> None:
     tasks[task_idx]["status"] = new_status
     save_tasks(tasks)
 
-def edit_lama_kerja(task_idx: int, tasks: list[dict]) -> None:
-    new_lama_kerja = input("Masukkan lama kerja tugas baru: ")
+def edit_lama_kerja(task_idx: int, tasks: list[dict]) -> bool:
+    new_lama_kerja = ask("Masukkan lama kerja tugas baru: ").strip()
+    if not lama_kerja_valid(new_lama_kerja):
+        return False
 
     tasks[task_idx]["lama_kerja"] = new_lama_kerja
     save_tasks(tasks)
+    return True
 
-def edit_deadline(task_idx: int, tasks: list[dict]) -> None:
-    new_deadline = input("Masukkan deadline tugas baru: ")
+def edit_deadline(task_idx: int, tasks: list[dict]) -> bool:
+    new_deadline = ask("Masukkan deadline tugas baru [YYYY-MM-DD]: ").strip()
+    if not tanggal_valid(new_deadline):
+        return False
 
     tasks[task_idx]["deadline"] = new_deadline
     save_tasks(tasks)
+    return True
 
 def edit_name(task_idx: int, tasks: list[dict]) -> None:
-    new_name = input("Masukkan nama tugas baru: ")
+    new_name = ask("Masukkan nama tugas baru: ")
 
     tasks[task_idx]["nama"] = new_name
     save_tasks(tasks)
@@ -444,39 +450,43 @@ def input_edit_task():
         view_tasks(2)
 
         if task_idx == 0:
-            task_idx = int(input("Masukkan index tugas [0 untuk EXIT]: "))
+            task_idx = int(ask("Masukkan index tugas [0 untuk EXIT]: "))
             if task_idx == 0:
                 loop = False
                 continue
             view_tasks(2)
 
-        print(f"Index Tugas Target: [{task_idx}]")
+        print(C_TEKS + "Index Tugas Target: " + C_JUDUL + f"[{task_idx}]")
         menu_edit_task()
-        user_choice = int(input("Masukkan pilihan fitur: "))
+        user_choice = int(ask("Masukkan pilihan fitur: "))
 
-        tasks = load_tasks()
+        tasks = sort_tasks(load_tasks())
 
         if user_choice == 1:
             edit_name(task_idx - 1, tasks)
-            print("Edit nama SUKSES!")
+            print_sukses("Edit nama SUKSES!")
             pause()
         elif user_choice == 2:
-            edit_deadline(task_idx - 1, tasks)
-            print("Edit deadline SUKSES!")
+            if edit_deadline(task_idx - 1, tasks):
+                print_sukses("Edit deadline SUKSES!")
+            else:
+                print_error("Deadline tidak valid! Deadline TIDAK diubah.")
             pause()
         elif user_choice == 3:
-            edit_lama_kerja(task_idx - 1, tasks)
-            print("Edit lama kerja SUKSES!")
+            if edit_lama_kerja(task_idx - 1, tasks):
+                print_sukses("Edit lama kerja SUKSES!")
+            else:
+                print_error("Lama kerja tidak valid! Lama kerja TIDAK diubah.")
             pause()
         elif user_choice == 4:
             edit_status(task_idx - 1, tasks)
-            print("Edit status tugas SUKSES!")
+            print_sukses("Edit status tugas SUKSES!")
             pause()
         elif user_choice == 5:
             task_idx = 0
         elif user_choice == 0:
             loop = False
-# ------ 
+# ------
 
 # MAIN PROGRAM
 def main_loop():
