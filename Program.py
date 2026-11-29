@@ -356,14 +356,14 @@ def view_tasks(cat: int) -> None:
 
     all_tasks = load_tasks()
     if not all_tasks:
-        print("Belum ada tugas tersimpan.")
+        print_info("Belum ada tugas tersimpan.")
         return
 
     if cat == 1:
         menu_sorting()
 
-        user_choice = int(input("Pilih opsi pengurutan: "))
-        mode = ""
+        user_choice = int(ask("Pilih opsi pengurutan: "))
+        mode = "deadline_asc"
 
         clear_terminal()
 
@@ -377,9 +377,27 @@ def view_tasks(cat: int) -> None:
         sorted_tasks = sort_tasks(all_tasks, mode)
     elif cat == 2:
         sorted_tasks = sort_tasks(all_tasks)
-    
+
+    print_judul("DAFTAR TUGAS")
+
+    rows = []
     for idx, task in enumerate(sorted_tasks, start=1):
-        print(f"{idx}. {task['nama']} | {task['deadline']} | {task['lama_kerja']} | {task['status']}")
+        sisa_hari = hitung_sisa_hari(task["deadline"])
+        if sisa_hari is None:
+            warna_deadline = C_ERROR
+        elif task["status"] == "ACTIVE":
+            warna_deadline = warna_sisa_hari(sisa_hari)
+        else:
+            warna_deadline = Fore.WHITE + Style.DIM
+        rows.append([
+            (str(idx), Fore.CYAN + Style.BRIGHT),
+            (task["nama"], C_TEKS),
+            (task["deadline"], warna_deadline),
+            (f"{task['lama_kerja']} hari", C_TEKS),
+            (task["status"], warna_status(task["status"])),
+        ])
+
+    print_table(["No", "Nama Tugas", "Deadline", "Lama Kerja", "Status"], rows)
 # -----
 
 # MODULE Edit Task
