@@ -45,9 +45,34 @@ def print_line(n):
     print("-"*n)
 # -----
 
-# MODULE Date
-def get_today_str() -> str:
-    return datetime.date.today().isoformat()
+# MODULE Notifikasi
+def hitung_sisa_hari(deadline_str: str) -> int:
+    hari_ini = datetime.date.today()
+    deadline = datetime.date.fromisoformat(deadline_str)
+    selisih = deadline - hari_ini
+    return selisih.days
+
+def tampilkan_notifikasi() -> None:
+    tasks = load_tasks()
+
+    ada_notif = False
+
+    print("------ NOTIFIKASI TUGAS (RENTANG 7 HARI) ------")
+
+    for task in tasks:
+        if task["status"] != "ACTIVE":
+            continue
+        sisa_hari = hitung_sisa_hari(task["deadline"])
+        durasi = int(task["lama_kerja"])
+
+        if sisa_hari <= 7 or sisa_hari <= durasi:
+            ada_notif = True
+            print(f"{task['nama']} - {task['deadline']} - sisa {sisa_hari} hari")
+
+    if not ada_notif:
+        print("Tidak ada tugas mendesak.")
+
+    print_line(15)
 # -----
 
 # MODULE Sorting
@@ -262,9 +287,15 @@ def input_edit_task():
 # MAIN PROGRAM
 def main_loop():
     loop = True
+    tampilkan_notif = True
 
     while(loop):
         clear_terminal()
+        
+        if tampilkan_notif:
+            tampilkan_notifikasi()
+            tampilkan_notif = False
+
         main_menu()
 
         user_choice = int(input("Masukkan opsi pilihan fitur: "))
