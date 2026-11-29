@@ -201,7 +201,7 @@ def view_tasks(cat: int) -> None:
         sorted_tasks = sort_tasks(all_tasks, mode)
     elif cat == 2:
         sorted_tasks = sort_tasks(all_tasks)
-
+    
     for idx, task in enumerate(sorted_tasks, start=1):
         print(f"{idx}. {task['nama']} | {task['deadline']} | {task['lama_kerja']} | {task['status']}")
 # -----
