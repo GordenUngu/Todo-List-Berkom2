@@ -327,7 +327,7 @@ def input_add_task() -> None:
 
     add_task(nama, deadline, lama_kerja)
     print_sukses(f"Tugas {nama} berhasil DITAMBAHKAN!")
-    time.sleep(0.8)
+    pause()
 # -----
 
 # MODULE Delete Task
