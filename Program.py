@@ -109,6 +109,9 @@ def view_tasks() -> None:
     clear_terminal()
 
     all_tasks = load_tasks()
+    if not all_tasks:
+        print("Belum ada tugas tersimpan.")
+        return
 
     for idx, task in enumerate(all_tasks, start=1):
         print(f"{idx}. {task['nama']} | {task['deadline']} | {task['lama_kerja']} | {task['status']}")
