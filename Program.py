@@ -334,23 +334,20 @@ def input_add_task() -> None:
 
 # MODULE Delete Task
 def delete_task(task_idx: int, tasks: list[dict]):
-
     tasks.pop(task_idx)
-    with open(TASK_FILE, "w", encoding="utf-8") as file:
-        for task in tasks:
-            file.write(json.dumps(task, ensure_ascii=False) + "\n")
+    save_tasks(tasks)
 
 def input_delete():
     view_tasks(2)
 
-    task_idx = int(input("Masukkan index tugas yang akan dihapus: "))
-    tasks = load_tasks()
+    task_idx = int(ask("Masukkan index tugas yang akan dihapus: "))
+    tasks = sort_tasks(load_tasks())
 
     nama = tasks[task_idx-1]["nama"]
-    
+
     delete_task(task_idx-1, tasks)
 
-    print(f"Tugas {nama} berhasil DIHAPUS!")
+    print_sukses(f"Tugas {nama} berhasil DIHAPUS!")
 # -----
 
 # MODULE View Tasks
