@@ -116,6 +116,63 @@ def menu_sorting():
     ])
 # -----
 
+# MODULE Tabel
+# Setiap sel berupa tuple (teks, warna).
+# Lebar kolom k:  w_k = max( len(header_k), max_i len(sel_ik) )
+def hitung_lebar_kolom(headers: list, rows: list) -> list:
+    lebar = []
+    for k in range(len(headers)):
+        terpanjang = len(headers[k])
+        for baris in rows:
+            if len(baris[k][0]) > terpanjang:
+                terpanjang = len(baris[k][0])
+        lebar.append(terpanjang)
+    return lebar
+
+def garis_tabel(lebar: list, kiri: str, tengah: str, kanan: str) -> str:
+    isi = ""
+    for k in range(len(lebar)):
+        isi += "─" * (lebar[k] + 2)
+        if k < len(lebar) - 1:
+            isi += tengah
+    return C_BORDER + kiri + isi + kanan
+
+def print_table(headers: list, rows: list) -> None:
+    lebar = hitung_lebar_kolom(headers, rows)
+
+    print(garis_tabel(lebar, "┌", "┬", "┐"))
+
+    baris_header = C_BORDER + "│"
+    for k in range(len(headers)):
+        baris_header += " " + C_HEADER + headers[k].center(lebar[k]) + " " + C_BORDER + "│"
+    print(baris_header)
+
+    print(garis_tabel(lebar, "├", "┼", "┤"))
+
+    for baris in rows:
+        teks_baris = C_BORDER + "│"
+        for k in range(len(baris)):
+            teks, warna = baris[k]
+            teks_baris += " " + warna + teks.ljust(lebar[k]) + " " + C_BORDER + "│"
+        print(teks_baris)
+
+    print(garis_tabel(lebar, "└", "┴", "┘"))
+
+def warna_status(status: str) -> str:
+    if status == "ACTIVE":
+        return Fore.GREEN + Style.BRIGHT
+    elif status == "DONE":
+        return Fore.CYAN + Style.BRIGHT
+    return Fore.RED + Style.BRIGHT
+
+def warna_sisa_hari(sisa_hari: int) -> str:
+    if sisa_hari <= 3:
+        return Fore.RED + Style.BRIGHT
+    elif sisa_hari <= 7:
+        return Fore.YELLOW + Style.BRIGHT
+    return Fore.GREEN
+# -----
+
 # MODULE Notifikasi
 def hitung_sisa_hari(deadline_str: str) -> int:
     hari_ini = datetime.date.today()
