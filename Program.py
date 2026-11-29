@@ -40,6 +40,11 @@ def print_line(n):
     print("-"*n)
 # -----
 
+# MODULE Date
+def get_today_str() -> str:
+    return datetime.date.today().isoformat()
+# -----
+
 # MODULE File Handler
 def load_tasks() -> list[dict]:
     tasks = []
