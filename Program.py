@@ -29,6 +29,11 @@ def menu_edit_status():
     print("[2] DONE")
     print("[3] DEACTIVE")
 
+def menu_sorting():
+    print("[1] Deadline terdekat")
+    print("[2] Lama kerja tersingkat")
+    print("[3] Lama kerja terlama")
+
 def clear_terminal():
     time.sleep(0.25)
     os.system('cls' if os.name == 'nt' else 'clear')
@@ -43,6 +48,46 @@ def print_line(n):
 # MODULE Date
 def get_today_str() -> str:
     return datetime.date.today().isoformat()
+# -----
+
+# MODULE Sorting
+def sort_tasks(tasks: list[dict], mode: str = "deadline_asc") -> list[dict]:
+    list_tasks = list(tasks)
+    jumlah_task = len(list_tasks)
+
+    for i in range(jumlah_task):
+        for j in range(i+1, jumlah_task):
+            task_A = list_tasks[i]
+            task_B = list_tasks[j]
+
+            durasi_A = int(task_A["lama_kerja"])
+            durasi_B = int(task_B["lama_kerja"])
+
+            deadline_A = task_A["deadline"]
+            deadline_B = task_B["deadline"]
+
+            switch = False
+
+            if mode == "durasi_asc":
+                if durasi_B < durasi_A:
+                    switch = True
+                elif durasi_B == durasi_A and deadline_B < deadline_A:
+                    switch = True
+            elif mode == "durasi_desc":
+                if durasi_B > durasi_A:
+                    switch = True
+                elif durasi_B == durasi_A and deadline_B < deadline_A:
+                    switch = True
+            elif mode == "deadline_asc":
+                if deadline_B < deadline_A:
+                    switch = True
+                elif deadline_B == deadline_A and durasi_B < durasi_A:
+                    switch = True
+
+            if switch:
+                list_tasks[i], list_tasks[j] = list_tasks[j], list_tasks[i]
+
+    return list_tasks
 # -----
 
 # MODULE File Handler
@@ -92,7 +137,7 @@ def delete_task(task_idx: int, tasks: list[dict]):
             file.write(json.dumps(task, ensure_ascii=False) + "\n")
 
 def input_delete():
-    view_tasks()
+    view_tasks(2)
 
     task_idx = int(input("Masukkan index tugas yang akan dihapus: "))
     tasks = load_tasks()
@@ -105,7 +150,7 @@ def input_delete():
 # -----
 
 # MODULE View Tasks
-def view_tasks() -> None:
+def view_tasks(cat: int) -> None:
     clear_terminal()
 
     all_tasks = load_tasks()
@@ -113,7 +158,26 @@ def view_tasks() -> None:
         print("Belum ada tugas tersimpan.")
         return
 
-    for idx, task in enumerate(all_tasks, start=1):
+    if cat == 1:
+        menu_sorting()
+
+        user_choice = int(input("Pilih opsi pengurutan: "))
+        mode = ""
+
+        clear_terminal()
+
+        if user_choice == 1:
+            mode = "deadline_asc"
+        elif user_choice == 2:
+            mode = "durasi_asc"
+        elif user_choice == 3:
+            mode = "durasi_desc"
+
+        sorted_tasks = sort_tasks(all_tasks, mode)
+    elif cat == 2:
+        sorted_tasks = sort_tasks(all_tasks)
+
+    for idx, task in enumerate(sorted_tasks, start=1):
         print(f"{idx}. {task['nama']} | {task['deadline']} | {task['lama_kerja']} | {task['status']}")
 # -----
 
@@ -158,15 +222,15 @@ def input_edit_task():
     task_idx = 0
 
     while(loop):
-        view_tasks()
+        view_tasks(2)
 
         if task_idx == 0:
             task_idx = int(input("Masukkan index tugas [0 untuk EXIT]: "))
             if task_idx == 0:
                 loop = False
                 continue
+            view_tasks(2)
 
-        view_tasks()
         print(f"Index Tugas Target: [{task_idx}]")
         menu_edit_task()
         user_choice = int(input("Masukkan pilihan fitur: "))
@@ -210,7 +274,7 @@ def main_loop():
         elif user_choice == 2:
             input_edit_task()
         elif user_choice == 3:
-            view_tasks()
+            view_tasks(1)
             pause()
         elif user_choice == 4:
             input_delete()
