@@ -491,18 +491,17 @@ def input_edit_task():
 # MAIN PROGRAM
 def main_loop():
     loop = True
-    tampilkan_notif = True
 
     while(loop):
         clear_terminal()
-        
-        if tampilkan_notif:
-            tampilkan_notifikasi()
-            tampilkan_notif = False
+        print_banner()
+
+        tampilkan_notifikasi()
+        print()
 
         main_menu()
 
-        user_choice = int(input("Masukkan opsi pilihan fitur: "))
+        user_choice = int(ask("Masukkan opsi pilihan fitur: "))
 
         if user_choice == 1:
             input_add_task()
@@ -516,6 +515,7 @@ def main_loop():
             pause()
         elif user_choice == 0:
             loop = False
+            print_info("Sampai jumpa!")
 
 if __name__ == "__main__":
     main_loop()
