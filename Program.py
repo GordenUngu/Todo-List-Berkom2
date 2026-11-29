@@ -2,9 +2,29 @@ import os
 import time
 import datetime
 import json
+from colorama import init, Fore, Style
 
 # CONSTANTS
 TASK_FILE = "data.txt"
+
+C_BORDER = Fore.BLUE + Style.BRIGHT
+C_HEADER = Fore.MAGENTA + Style.BRIGHT
+C_JUDUL = Fore.CYAN + Style.BRIGHT
+C_PROMPT = Fore.YELLOW + Style.BRIGHT
+C_SUKSES = Fore.GREEN + Style.BRIGHT
+C_ERROR = Fore.RED + Style.BRIGHT
+C_WARN = Fore.YELLOW + Style.BRIGHT
+C_TEKS = Fore.WHITE
+
+BANNER = [
+    "████████╗ ██████╗ ██████╗  ██████╗     ██╗     ██╗███████╗████████╗",
+    "╚══██╔══╝██╔═══██╗██╔══██╗██╔═══██╗    ██║     ██║██╔════╝╚══██╔══╝",
+    "   ██║   ██║   ██║██║  ██║██║   ██║    ██║     ██║███████╗   ██║   ",
+    "   ██║   ██║   ██║██║  ██║██║   ██║    ██║     ██║╚════██║   ██║   ",
+    "   ██║   ╚██████╔╝██████╔╝╚██████╔╝    ███████╗██║███████║   ██║   ",
+    "   ╚═╝    ╚═════╝ ╚═════╝  ╚═════╝     ╚══════╝╚═╝╚══════╝   ╚═╝   ",
+]
+WARNA_BANNER = [Fore.CYAN, Fore.CYAN, Fore.BLUE, Fore.BLUE, Fore.MAGENTA, Fore.MAGENTA]
 # -----
 
 # MODULE Utility
