@@ -28,41 +28,92 @@ WARNA_BANNER = [Fore.CYAN, Fore.CYAN, Fore.BLUE, Fore.BLUE, Fore.MAGENTA, Fore.M
 # -----
 
 # MODULE Utility
-def main_menu():
-    print("[1] Add Task")
-    print("[2] Edit Task")
-    print("[3] View Tasks")
-    print("[4] Delete Task")
-    print("[0] Exit Program")
-
-def menu_edit_task():
-    print("[1] Edit Nama")
-    print("[2] Edit Deadline")
-    print("[3] Edit Lama Kerja")
-    print("[4] Edit Status")
-    print("[5] Back")
-    print("[0] Exit Edit Menu")
-
-
-def menu_edit_status():
-    print("[1] ACTIVE")
-    print("[2] DONE")
-    print("[3] DEACTIVE")
-
-def menu_sorting():
-    print("[1] Deadline terdekat")
-    print("[2] Lama kerja tersingkat")
-    print("[3] Lama kerja terlama")
-
 def clear_terminal():
     time.sleep(0.25)
     os.system('cls' if os.name == 'nt' else 'clear')
 
-def pause():
-    input("[ENTER] untuk lanjut.")
+def print_banner():
+    for i in range(len(BANNER)):
+        print(WARNA_BANNER[i] + Style.BRIGHT + BANNER[i])
+    print(C_BORDER + "═" * len(BANNER[0]))
+    print(Fore.WHITE + Style.DIM + "Berpikir Komputasional - Aplikasi Manajemen Tugas".center(len(BANNER[0])))
+    print()
 
 def print_line(n):
-    print("-"*n)
+    print(C_BORDER + "─" * n)
+
+def print_judul(teks):
+    lebar = len(teks) + 2
+    print(C_BORDER + "╔" + "═" * lebar + "╗")
+    print(C_BORDER + "║ " + C_JUDUL + teks + C_BORDER + " ║")
+    print(C_BORDER + "╚" + "═" * lebar + "╝")
+
+def print_sukses(teks):
+    print(C_SUKSES + "[ OK ] " + Fore.GREEN + teks)
+
+def print_error(teks):
+    print(C_ERROR + "[ !! ] " + Fore.RED + teks)
+
+def print_info(teks):
+    print(Fore.CYAN + "[ i ] " + C_TEKS + teks)
+
+def ask(teks):
+    # print dan input dipisah supaya warna prompt tetap tampil di semua terminal
+    print(C_PROMPT + teks, end="")
+    return input()
+
+def pause():
+    ask("[ENTER] untuk lanjut.")
+
+def print_menu(judul, daftar):
+    # daftar = list of (kode, label); lebar kotak mengikuti teks terpanjang
+    terpanjang = len(judul)
+    for kode, label in daftar:
+        panjang = len(f"[{kode}] {label}")
+        if panjang > terpanjang:
+            terpanjang = panjang
+
+    print(C_BORDER + "┌" + "─" * (terpanjang + 2) + "┐")
+    print(C_BORDER + "│ " + C_HEADER + judul.center(terpanjang) + C_BORDER + " │")
+    print(C_BORDER + "├" + "─" * (terpanjang + 2) + "┤")
+    for kode, label in daftar:
+        sisa = terpanjang - len(f"[{kode}] {label}")
+        warna_kode = Fore.RED + Style.BRIGHT if kode == "0" else Fore.CYAN + Style.BRIGHT
+        print(C_BORDER + "│ " + warna_kode + f"[{kode}] " + C_TEKS + label + " " * sisa + C_BORDER + " │")
+    print(C_BORDER + "└" + "─" * (terpanjang + 2) + "┘")
+
+def main_menu():
+    print_menu("MENU UTAMA", [
+        ("1", "Add Task"),
+        ("2", "Edit Task"),
+        ("3", "View Tasks"),
+        ("4", "Delete Task"),
+        ("0", "Exit Program"),
+    ])
+
+def menu_edit_task():
+    print_menu("MENU EDIT", [
+        ("1", "Edit Nama"),
+        ("2", "Edit Deadline"),
+        ("3", "Edit Lama Kerja"),
+        ("4", "Edit Status"),
+        ("5", "Back"),
+        ("0", "Exit Edit Menu"),
+    ])
+
+def menu_edit_status():
+    print_menu("PILIH STATUS", [
+        ("1", "ACTIVE"),
+        ("2", "DONE"),
+        ("3", "DEACTIVE"),
+    ])
+
+def menu_sorting():
+    print_menu("URUTKAN TUGAS", [
+        ("1", "Deadline terdekat"),
+        ("2", "Lama kerja tersingkat"),
+        ("3", "Lama kerja terlama"),
+    ])
 # -----
 
 # MODULE Notifikasi
