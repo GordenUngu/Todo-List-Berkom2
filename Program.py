@@ -22,7 +22,13 @@ def menu_edit_task():
     print("[4] Edit Status")
     print("[5] Back")
     print("[0] Exit Edit Menu")
-    
+
+
+def menu_edit_status():
+    print("[1] ACTIVE")
+    print("[2] DONE")
+    print("[3] DEACTIVE")
+
 def clear_terminal():
     time.sleep(0.25)
     os.system('cls' if os.name == 'nt' else 'clear')
@@ -51,7 +57,7 @@ def save_tasks(tasks: list[dict]) -> list[dict]:
 # -----
 
 # MODULE Add Task
-def add_task(nama: str, deadline: str, lama_kerja: str, status: str = "active") -> None:
+def add_task(nama: str, deadline: str, lama_kerja: str, status: str = "ACTIVE") -> None:
     task = {
         "nama": nama,
         "deadline": deadline,
@@ -88,8 +94,22 @@ def view_tasks() -> None:
 # -----
 
 # MODULE Edit Task
-def edit_status(task_idx: int) -> None:
-    pass
+def edit_status(task_idx: int, tasks: list[dict]) -> None:
+    menu_edit_status()
+
+    user_choice = int(input("Masukkan pilihan status baru: "))
+
+    new_status = ""
+
+    if user_choice == 1:
+        new_status = "ACTIVE"
+    elif user_choice == 2:
+        new_status = "DONE"
+    elif user_choice == 3:
+        new_status = "DEACTIVE"
+
+    tasks[task_idx]["status"] = new_status
+    save_tasks(tasks)
 
 def edit_lama_kerja(task_idx: int, tasks: list[dict]) -> None:
     new_lama_kerja = input("Masukkan lama kerja tugas baru: ")
@@ -142,7 +162,9 @@ def input_edit_task():
             print("Edit lama kerja SUKSES!")
             pause()
         elif user_choice == 4:
-            edit_status(task_idx - 1)
+            edit_status(task_idx - 1, tasks)
+            print("Edit status tugas SUKSES!")
+            pause()
         elif user_choice == 5:
             task_idx = 0
         elif user_choice == 0:
