@@ -174,7 +174,21 @@ def warna_sisa_hari(sisa_hari: int) -> str:
 # -----
 
 # MODULE Notifikasi
-def hitung_sisa_hari(deadline_str: str) -> int:
+def tanggal_valid(deadline_str: str) -> bool:
+    if len(deadline_str) != 10:
+        return False
+    try:
+        datetime.date.fromisoformat(deadline_str)
+        return True
+    except ValueError:
+        return False
+
+def lama_kerja_valid(lama_str: str) -> bool:
+    return lama_str.isdigit() and int(lama_str) > 0
+
+def hitung_sisa_hari(deadline_str: str):
+    if not tanggal_valid(deadline_str):
+        return None
     hari_ini = datetime.date.today()
     deadline = datetime.date.fromisoformat(deadline_str)
     selisih = deadline - hari_ini
@@ -184,23 +198,43 @@ def tampilkan_notifikasi() -> None:
     tasks = load_tasks()
 
     ada_notif = False
+    rows = []
 
-    print("------ NOTIFIKASI TUGAS (RENTANG 7 HARI) ------")
+    print_judul("NOTIFIKASI TUGAS (RENTANG 7 HARI)")
 
     for task in tasks:
         if task["status"] != "ACTIVE":
             continue
         sisa_hari = hitung_sisa_hari(task["deadline"])
+
+        if sisa_hari is None:
+            ada_notif = True
+            rows.append([
+                (task["nama"], C_TEKS),
+                (task["deadline"], C_ERROR),
+                ("DEADLINE TIDAK VALID", C_ERROR),
+            ])
+            continue
+
         durasi = int(task["lama_kerja"])
 
         if sisa_hari <= 7 or sisa_hari <= durasi:
             ada_notif = True
-            print(f"{task['nama']} - {task['deadline']} - sisa {sisa_hari} hari")
+            if sisa_hari < 0:
+                teks_sisa = f"LEWAT {abs(sisa_hari)} hari"
+            else:
+                teks_sisa = f"{sisa_hari} hari"
+            rows.append([
+                (task["nama"], C_TEKS),
+                (task["deadline"], C_TEKS),
+                (teks_sisa, warna_sisa_hari(sisa_hari)),
+            ])
 
-    if not ada_notif:
-        print("Tidak ada tugas mendesak.")
-
-    print_line(15)
+    if ada_notif:
+        print_table(["Nama Tugas", "Deadline", "Sisa"], rows)
+    else:
+        print_sukses("Tidak ada tugas mendesak.")
+        print_line(15)
 # -----
 
 # MODULE Sorting
