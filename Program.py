@@ -7,14 +7,14 @@ from colorama import init, Fore, Style
 # CONSTANTS
 TASK_FILE = "data.txt"
 
-C_BORDER = Fore.BLUE + Style.BRIGHT
-C_HEADER = Fore.MAGENTA + Style.BRIGHT
-C_JUDUL = Fore.CYAN + Style.BRIGHT
-C_PROMPT = Fore.YELLOW + Style.BRIGHT
-C_SUKSES = Fore.GREEN + Style.BRIGHT
-C_ERROR = Fore.RED + Style.BRIGHT
-C_WARN = Fore.YELLOW + Style.BRIGHT
-C_TEKS = Fore.WHITE
+C_BORDER = Fore.LIGHTCYAN_EX
+C_HEADER = Fore.LIGHTMAGENTA_EX + Style.BRIGHT
+C_JUDUL = Fore.LIGHTCYAN_EX + Style.BRIGHT
+C_PROMPT = Fore.LIGHTYELLOW_EX + Style.BRIGHT
+C_SUKSES = Fore.LIGHTGREEN_EX + Style.BRIGHT
+C_ERROR = Fore.LIGHTRED_EX + Style.BRIGHT
+C_WARN = Fore.LIGHTYELLOW_EX + Style.BRIGHT
+C_TEKS = Fore.LIGHTWHITE_EX
 
 BANNER = [
     "████████╗ ██████╗ ██████╗  ██████╗     ██╗     ██╗███████╗████████╗",
@@ -36,7 +36,7 @@ def print_banner():
     for i in range(len(BANNER)):
         print(WARNA_BANNER[i] + Style.BRIGHT + BANNER[i])
     print(C_BORDER + "═" * len(BANNER[0]))
-    print(Fore.WHITE + Style.DIM + "Berpikir Komputasional - Aplikasi Manajemen Tugas".center(len(BANNER[0])))
+    print(Fore.LIGHTWHITE_EX + "Berpikir Komputasional - Aplikasi Manajemen Tugas".center(len(BANNER[0])))
     print()
 
 def print_line(n):
@@ -58,7 +58,6 @@ def print_info(teks):
     print(Fore.CYAN + "[ i ] " + C_TEKS + teks)
 
 def ask(teks):
-    # print dan input dipisah supaya warna prompt tetap tampil di semua terminal
     print(C_PROMPT + teks, end="")
     return input()
 
@@ -66,7 +65,6 @@ def pause():
     ask("[ENTER] untuk lanjut.")
 
 def print_menu(judul, daftar):
-    # daftar = list of (kode, label); lebar kotak mengikuti teks terpanjang
     terpanjang = len(judul)
     for kode, label in daftar:
         panjang = len(f"[{kode}] {label}")
